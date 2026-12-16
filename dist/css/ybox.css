@@ -64,6 +64,7 @@
     -webkit-transform: translate(0, 40px) scale(0.95);
     transform: translate(0, 40px) scale(0.95);
     overflow: hidden;
+	position: relative;
 }
 .yBoxGroupOverlay .yBoxFrame {
 	margin: 10px 0 0 0;
