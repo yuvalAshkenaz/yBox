@@ -1,4 +1,4 @@
-﻿/*! yBox - v13.4.9 - 25/11/2026
+﻿/*! yBox - v13.5.0 - 16/12/2026
 * By Yuval Ashkenazi
 * https://y-tools.dooble.us/ybox/ */
 
@@ -1210,15 +1210,23 @@ function yBoxPrev(self) {
 }
 
 // Close Handler
+function yBoxIsBackdrop(el) {
+	return el.classList.contains('yBoxOverlay') || el.classList.contains('yBoxSlidesWrap') ||
+		el.classList.contains('yBoxSlide') || el.classList.contains('yBoxImgWrap2') ||
+		el.classList.contains('yBoxMediaWrap');
+}
+let yBoxDownOnBackdrop = true;
+document.addEventListener('pointerdown', function(e) {
+	yBoxDownOnBackdrop = yBoxIsBackdrop(e.target);
+}, true);
 document.body.addEventListener('click', function(e) {
 	let isOverlay = false;
 	let isCloseBtn = false;
-	
-	if(e.target.classList.contains('yBoxOverlay') || e.target.classList.contains('yBoxSlidesWrap') ||
-	   e.target.classList.contains('yBoxSlide') || e.target.classList.contains('yBoxImgWrap2') ||
-	   e.target.classList.contains('yBoxMediaWrap')) {
+
+	if(yBoxIsBackdrop(e.target) && yBoxDownOnBackdrop) {
 		isOverlay = true;
 	}
+	yBoxDownOnBackdrop = true;
 
 	if(e.target.closest('.closeYbox')) {
 		isCloseBtn = true;

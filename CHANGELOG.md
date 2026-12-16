@@ -4,6 +4,12 @@ All notable changes to yBox are listed here, newest first.
 
 ---
 
+## 13.5.0
+
+- **Close on backdrop** — the popup no longer closes when a press starts inside the content (text selection, dragging in a field) and is released over the backdrop. It closes only if the press also started on the backdrop.
+
+---
+
 ## 13.4.9
 
 - **Rewritten internal links** — a link whose `href` was rewritten by an external script (e.g. HubSpot adding `?__hstc=...&__hssc=...`) to a full URL with the same origin and path as the current page plus a hash is now treated as `#hash`, instead of opening an empty popup. The query string is ignored.
