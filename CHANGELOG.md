@@ -4,6 +4,13 @@ All notable changes to yBox are listed here, newest first.
 
 ---
 
+## 13.5.1
+
+- **Accessibility** — the dialog is now the whole overlay (close, previous/next and details buttons included), with `aria-modal` and an accessible name taken from the headline.
+- **Accessibility** — visible keyboard focus on the previous/next arrows, `prefers-reduced-motion` support, and no empty heading in the details panel.
+
+---
+
 ## 13.5.0
 
 - **Close on backdrop** — the popup no longer closes when a press starts inside the content (text selection, dragging in a field) and is released over the backdrop. It closes only if the press also started on the backdrop.

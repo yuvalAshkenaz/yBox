@@ -1,4 +1,4 @@
-﻿/*! yBox - v13.5.0 - 16/12/2026
+﻿/*! yBox - v13.5.1 - 22/12/2026
 * By Yuval Ashkenazi
 * https://y-tools.dooble.us/ybox/ */
 
@@ -33,7 +33,8 @@ function yBoxSetLang() {
 		copy_link: 'Copy the page link',
 		link_copied: 'Link copied',
 		share_with: 'I want to share a link with you.',
-		details: 'More details'
+		details: 'More details',
+		dialog: 'Popup window'
 	};
 
 	if (yBox_lang === 'he' || yBox_lang === 'he-IL' || yBox_lang === 'he_IL') {
@@ -56,7 +57,8 @@ function yBoxSetLang() {
 			copy_link: 'העתקת הקישור של הדף',
 			link_copied: 'הקישור הועתק',
 			share_with: 'אני רוצה לשתף איתך קישור',
-			details: 'פרטים נוספים'
+			details: 'פרטים נוספים',
+			dialog: 'חלון קופץ'
 		};
 	}
 	if (yBox_lang === 'ar' || yBox_lang === 'ar-ar') {
@@ -79,7 +81,8 @@ function yBoxSetLang() {
 			copy_link: 'انسخ رابط الصفحة',
 			link_copied: 'تم نسخ الرابط',
 			share_with: 'أريد أن أشارك معك رابطاً.',
-			details: 'مزيد من التفاصيل'
+			details: 'مزيد من التفاصيل',
+			dialog: 'نافذة منبثقة'
 		};
 	}
 }
@@ -422,12 +425,12 @@ function yBox( obj = {} ) {
 			}
 		}
 
-		let html = '<div class="yBoxOverlay no-contrast ' + (yBox_lang == 'he' || yBox_lang == 'ar' ? 'yBoxRTL' : '') + ' ' + yBoxEsc(obj.yBoxClass) + '" tabindex="-1">' +
+		let html = '<div class="yBoxOverlay no-contrast ' + (yBox_lang == 'he' || yBox_lang == 'ar' ? 'yBoxRTL' : '') + ' ' + yBoxEsc(obj.yBoxClass) + '" tabindex="-1" role="dialog" aria-modal="true">' +
 						'<button type="button" class="closeYbox closeYbox-group" title="' + strings.close + '" aria-label="' + strings.close + '"></button>' +
 						'<button type="button" class="ybox-details-btn" style="display:none" title="' + strings.details + '" aria-label="' + strings.details + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></button>' +
-						'<div class="ybox-details-panel" aria-hidden="true"><h2 class="ybox-details-title"></h2><div class="ybox-details-body"></div></div>' +
+						'<div class="ybox-details-panel" aria-hidden="true"><div class="ybox-details-title"></div><div class="ybox-details-body"></div></div>' +
 						'<button type="button" class="yBoxPrev" aria-label="' + strings.prev + '" title="' + strings.prev + '"></button>' +
-						'<div class="yBoxFrame" role="dialog">' +
+						'<div class="yBoxFrame">' +
 							'<button type="button" class="closeYbox" title="' + strings.close + '" aria-label="' + strings.close + '"></button>' +
 							'<div class="insertYboxAjaxHere" tabindex="-1"></div>' +
 						'</div>' +
@@ -570,6 +573,7 @@ function insert_yBox_html(obj) {
 	let frame = document.querySelector('.yBoxFrame');
 	let insertArea = document.querySelector('.insertYboxAjaxHere');
 	frame.classList.remove('yBoxIframeWrap', 'yBoxImgWrap');
+	frame.parentElement.setAttribute('aria-label', (obj.self && obj.self.dataset && obj.self.dataset.yboxHeadline) || obj.headline || strings.dialog);
 
 	if (obj.hasSelf) {
 		// שדרוג: אם יש קוד מוכן, נזריק אותו קודם כל
@@ -900,6 +904,10 @@ function yBox_Group(yBoxLink, currentCode) {
             if (titleEl) {
                 titleEl.textContent = groupDetailsTitle;
                 titleEl.style.display = groupDetailsTitle ? '' : 'none';
+                if (groupDetailsTitle) {
+                    titleEl.setAttribute('role', 'heading');
+                    titleEl.setAttribute('aria-level', '2');
+                }
             }
             if (bodyEl) bodyEl.innerHTML = groupDetailsContent;
             panel.classList.add('active');

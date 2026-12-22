@@ -1,4 +1,4 @@
-﻿/*! yBox - v13.5.0 - 16/12/2026
+﻿/*! yBox - v13.5.1 - 22/12/2026
 * By Yuval Ashkenazi
 * https://y-tools.dooble.us/ybox/ */
 
@@ -274,9 +274,10 @@
     left: 10px;
     right: auto;
 }
-.yBoxNext:focus,
-.yBoxPrev:focus {
-	outline: none !important;
+.yBoxNext:focus-visible,
+.yBoxPrev:focus-visible {
+	outline: 2px solid var(--ybox-arrow-color, #fff);
+	outline-offset: 2px;
 }
 .yBoxNext::after,
 .yBoxPrev::after {
@@ -992,5 +993,14 @@
 	.ybox-details-panel {
 		width: 100%;
 		max-width: 100%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.yBoxOverlay,
+	.yBoxOverlay *,
+	.yBoxOverlay *::before,
+	.yBoxOverlay *::after {
+		transition-duration: .01ms !important;
+		transition-delay: 0s !important;
 	}
 }
