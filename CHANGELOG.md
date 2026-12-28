@@ -4,6 +4,12 @@ All notable changes to yBox are listed here, newest first.
 
 ---
 
+## 13.5.2
+
+- **Security** — `yBox()` now works on a prototype-less copy of its options, so values inherited from an `Object.prototype` polluted by another script (e.g. `code`, which is inserted as raw HTML) are ignored. The object passed to `yBox()` is no longer modified.
+
+---
+
 ## 13.5.1
 
 - **Accessibility** — the dialog is now the whole overlay (close, previous/next and details buttons included), with `aria-modal` and an accessible name taken from the headline.

@@ -1,4 +1,4 @@
-﻿/*! yBox - v13.5.1 - 22/12/2026
+﻿/*! yBox - v13.5.2 - 28/12/2026
 * By Yuval Ashkenazi
 * https://y-tools.dooble.us/ybox/ */
 
@@ -364,6 +364,8 @@ document.body.addEventListener('click', function(e) {
 });
 
 function yBox( obj = {} ) {
+	// Ignore values inherited from a polluted Object.prototype
+	obj = Object.assign(Object.create(null), obj);
 	yBoxSetLang();
 	if (typeof obj.self === 'string') {
 		obj.self = document.querySelector(obj.self);
