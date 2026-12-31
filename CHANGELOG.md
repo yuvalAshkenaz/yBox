@@ -4,6 +4,12 @@ All notable changes to yBox are listed here, newest first.
 
 ---
 
+## 13.5.4
+
+- **Video loading** — YouTube and Vimeo players show a spinner on a black background until they load, instead of a blank white frame.
+
+---
+
 ## 13.5.3
 
 - **Encoding** — `ybox.min.js` is saved with a UTF-8 BOM again, so the Hebrew and Arabic strings no longer show as garbled text when the file is opened directly in the browser.

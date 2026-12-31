@@ -1,4 +1,4 @@
-﻿/*! yBox - v13.5.3 - 31/12/2026
+﻿/*! yBox - v13.5.4 - 31/12/2026
 * By Yuval Ashkenazi
 * https://y-tools.dooble.us/ybox/ */
 
@@ -191,6 +191,10 @@
 .yBoxIframe {
     width: 100%;
 	flex-grow: 1;
+}
+.yBoxIframe[src*="youtube.com/embed"],
+.yBoxIframe[src*="player.vimeo.com"] {
+	background: var(--ybox-video-bg, #000) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fff' stroke-width='4'%3E%3Ccircle cx='24' cy='24' r='20' stroke-opacity='.2'/%3E%3Cpath d='M24 4a20 20 0 0 1 20 20' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 24 24' to='360 24 24' dur='.8s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E") center / 48px no-repeat;
 }
 .yBoxFrame.yBoxIframeWrap {
     width: 1200px;
@@ -996,6 +1000,9 @@
 	}
 }
 @media (prefers-reduced-motion: reduce) {
+	.yBoxOverlay .yBoxIframe {
+		background-image: none;
+	}
 	.yBoxOverlay,
 	.yBoxOverlay *,
 	.yBoxOverlay *::before,
