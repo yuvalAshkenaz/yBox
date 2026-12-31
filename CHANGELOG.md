@@ -4,6 +4,12 @@ All notable changes to yBox are listed here, newest first.
 
 ---
 
+## 13.5.3
+
+- **Encoding** — `ybox.min.js` is saved with a UTF-8 BOM again, so the Hebrew and Arabic strings no longer show as garbled text when the file is opened directly in the browser.
+
+---
+
 ## 13.5.2
 
 - **Security** — `yBox()` now works on a prototype-less copy of its options, so values inherited from an `Object.prototype` polluted by another script (e.g. `code`, which is inserted as raw HTML) are ignored. The object passed to `yBox()` is no longer modified.
